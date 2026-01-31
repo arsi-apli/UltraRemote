@@ -5,7 +5,20 @@ A command line utility that allows you to view the status of your Elegoo Saturn 
 
 Btw. Here you can find the modified firmware with windows share and ssh support: https://github.com/arsi-apli/UltraFirmwareToolkit
 
-Usage:
+## Build
+
+**Requirements:**
+- Java 8+ (JDK)
+- Maven
+
+**Build:**
+```bash
+mvn clean package
+```
+
+**Output:** `target/UltraRemote-01.00-shaded.jar`
+
+## Usage:
 
 > java -jar UltraRemote-01.00-shaded.jar 
 

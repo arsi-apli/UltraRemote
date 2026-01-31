@@ -43,7 +43,6 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import javax.xml.bind.DatatypeConverter;
 import sk.arsi.saturn.ultra.sender.httpserver.SimpleHttpServer;
 import sk.arsi.saturn.ultra.sender.image.Mars4Ultra;
 import sk.arsi.saturn.ultra.sender.image.Saturn3Ultra;
@@ -820,8 +819,11 @@ public class Detail extends javax.swing.JPanel implements ActionListener {
             MessageDigest md = MessageDigest.getInstance("MD5");
             md.update(fileName.getBytes("UTF-8"));
             byte[] digest = md.digest();
-             myChecksum = DatatypeConverter
-                    .printHexBinary(digest).toUpperCase();
+             StringBuilder sb = new StringBuilder();
+             for (byte b : digest) {
+                 sb.append(String.format("%02x", b));
+             }
+             myChecksum = sb.toString().toUpperCase();
         } catch (NoSuchAlgorithmException | UnsupportedEncodingException ex) {
              Logger.getLogger(Detail.class.getName()).log(Level.SEVERE, null, ex);
         }
